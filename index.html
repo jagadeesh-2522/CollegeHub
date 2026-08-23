@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Collab Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar" style="display:none;">
+    <div class="nav-brand">
+      <i class="fa-solid fa-code-branch"></i>
+      <span>Campus Collab Hub</span>
+    </div>
+    <div class="nav-links" id="nav-links-menu">
+      <a href="#" onclick="showPage('feed')" id="nav-home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#" onclick="showPage('create')" id="nav-create"><i class="fa-solid fa-plus"></i> Create Project</a>
+      <a href="#" onclick="showPage('saved')" id="nav-saved"><i class="fa-solid fa-bookmark"></i> Saved</a>
+      <a href="#" onclick="showPage('profile')" id="nav-profile"><i class="fa-solid fa-user"></i> Profile</a>
+      <a href="#" onclick="showPage('dashboard')" id="nav-dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <!-- Notification Bell -->
+      <button class="notif-btn" onclick="toggleNotifPanel()" id="notif-btn" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-badge" id="notif-badge" style="display:none;">0</span>
+      </button>
+      <button class="dark-toggle" onclick="toggleDark()" id="dark-toggle" title="Toggle dark mode">
+        <i class="fa-solid fa-moon" id="dark-icon"></i>
+      </button>
+      <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+    <div class="nav-right-mobile">
+      <button class="notif-btn" onclick="toggleNotifPanel()" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-badge" id="notif-badge-mobile" style="display:none;">0</span>
+      </button>
+      <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">
+        <i class="fa-solid fa-moon" id="dark-icon-mobile"></i>
+      </button>
+      <button class="hamburger" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== NOTIFICATION PANEL ========== -->
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-panel-header">
+      <span><i class="fa-solid fa-bell"></i> Notifications</span>
+      <button class="notif-mark-all" onclick="markAllRead()">Mark all read</button>
+    </div>
+    <div id="notif-list"><div class="notif-empty">No notifications yet</div></div>
+  </div>
+  <div class="notif-backdrop" id="notif-backdrop" onclick="closeNotifPanel()"></div>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div class="page active" id="page-login">
+    <div class="auth-container">
+      <!-- Animated background blobs -->
+      <div class="auth-blob blob1"></div>
+      <div class="auth-blob blob2"></div>
+      <div class="auth-blob blob3"></div>
+
+      <div class="auth-card glass-card">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <i class="fa-solid fa-code-branch"></i>
+          </div>
+          <h1>Campus Collab Hub</h1>
+          <p>Find your dream team for hackathons &amp; college projects</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="tab-btn active" onclick="switchAuthTab('login',this)">Login</button>
+          <button class="tab-btn" onclick="switchAuthTab('signup',this)">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label><i class="fa-solid fa-envelope"></i> Email</label>
+            <input type="email" id="login-email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <div class="demo-hint">
+            <i class="fa-solid fa-circle-info"></i>
+            Demo: <strong>arjun@college.edu</strong> / <strong>demo123</strong>
+          </div>
+          <div class="form-error" id="login-error"></div>
+          <button type="submit" class="btn-primary btn-full">
+            Login <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="auth-form" style="display:none;" onsubmit="handleSignup(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fa-solid fa-user"></i> Full Name</label>
+              <input type="text" id="signup-name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-envelope"></i> Email</label>
+              <input type="email" id="signup-email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fa-solid fa-graduation-cap"></i> Branch</label>
+              <input type="text" id="signup-branch" placeholder="CSE, ECE, etc." />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-calendar"></i> Year</label>
+              <select id="signup-year">
+                <option value="">Select year</option>
+                <option>1st Year</option><option>2nd Year</option>
+                <option>3rd Year</option><option>4th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-tags"></i> Skills (comma-separated)</label>
+            <input type="text" id="signup-skills" placeholder="React, Python, UI/UX, ML..." />
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="signup-password" placeholder="••••••••" required minlength="6"/>
+          </div>
+          <div class="form-error" id="signup-error"></div>
+          <button type="submit" class="btn-primary btn-full">
+            Create Account <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FEED PAGE ========== -->
+  <div class="page" id="page-feed">
+    <div class="page-container">
+
+      <div class="feed-header">
+        <div>
+          <h2>Project Feed</h2>
+          <p class="subtitle">Discover projects and find your team</p>
+        </div>
+        <div class="feed-controls">
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search projects, roles, tech..." oninput="filterProjects()" />
+          </div>
+          <select id="filter-role" onchange="filterProjects()">
+            <option value="">All Roles</option>
+            <option>Frontend</option><option>Backend</option>
+            <option>Full Stack</option><option>ML/AI</option>
+            <option>UI/UX Design</option><option>DevOps</option>
+            <option>Data Science</option><option>Android</option><option>iOS</option>
+          </select>
+          <select id="filter-status" onchange="filterProjects()">
+            <option value="">All Status</option>
+            <option value="open">Open</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="filter-sort" onchange="filterProjects()">
+            <option value="latest">Latest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="views">Most Viewed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Trending Banner -->
+      <div class="trending-banner" id="trending-banner" style="display:none;">
+        <span class="trending-fire">🔥</span>
+        <span id="trending-text"></span>
+      </div>
+
+      <!-- ✨ SKILL MATCH SECTION -->
+      <div id="match-section" style="display:none;">
+        <div class="section-heading">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Suggested for You</span>
+          <span class="section-badge">AI Match</span>
+        </div>
+        <div class="projects-grid" id="match-grid"></div>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- All Projects -->
+      <div class="section-heading" id="all-projects-heading">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>All Projects</span>
+        <span class="section-count" id="project-count"></span>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+      <div class="empty-state" id="feed-empty" style="display:none;">
+        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>No projects found</h3>
+        <p>Be the first to post a project!</p>
+        <button class="btn-primary" onclick="showPage('create')">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CREATE PROJECT PAGE ========== -->
+  <div class="page" id="page-create">
+    <div class="page-container narrow">
+      <h2><i class="fa-solid fa-plus-circle"></i> Create New Project</h2>
+      <p class="subtitle">Share your idea and find the perfect team</p>
+
+      <form class="form-card" onsubmit="handleCreateProject(event)">
+        <div class="form-group">
+          <label>Project Title *</label>
+          <input type="text" id="proj-title" placeholder="e.g. AI Resume Builder" required />
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="proj-desc" rows="4" placeholder="Describe your project idea, goals, and what you're building..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Required Roles *</label>
+          <div class="roles-input-area">
+            <div class="roles-chips" id="roles-chips"></div>
+            <div class="roles-add-row">
+              <select id="role-select">
+                <option value="">Pick a role...</option>
+                <option>Frontend Developer</option><option>Backend Developer</option>
+                <option>Full Stack Developer</option><option>ML/AI Engineer</option>
+                <option>UI/UX Designer</option><option>DevOps Engineer</option>
+                <option>Data Scientist</option><option>Android Developer</option>
+                <option>iOS Developer</option><option>Project Manager</option>
+              </select>
+              <input type="text" id="role-custom" placeholder="Or type custom role..." />
+              <button type="button" class="btn-secondary" onclick="addRole()">
+                <i class="fa-solid fa-plus"></i> Add
+              </button>
+            </div>
+          </div>
+          <input type="hidden" id="proj-roles" />
+        </div>
+        <div class="form-group">
+          <label>Tech Stack</label>
+          <input type="text" id="proj-tech" placeholder="React, Node.js, Python, MongoDB..." />
+        </div>
+        <div class="form-group">
+          <label>Deadline</label>
+          <input type="date" id="proj-deadline" />
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-circle-dot"></i> Project Status</label>
+          <select id="proj-status">
+            <option value="open">Open — Accepting Members</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-success" id="create-success" style="display:none;">
+          <i class="fa-solid fa-circle-check"></i> Project posted successfully!
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="showPage('feed')">Cancel</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Post Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE PAGE ========== -->
+  <div class="page" id="page-profile">
+    <div class="page-container">
+      <div class="profile-header-card">
+        <div class="profile-avatar" id="profile-avatar"></div>
+        <div class="profile-info">
+          <h2 id="profile-name">-</h2>
+          <p id="profile-email" class="profile-meta"><i class="fa-solid fa-envelope"></i> -</p>
+          <p id="profile-branch-year" class="profile-meta"><i class="fa-solid fa-graduation-cap"></i> -</p>
+          <div class="skills-list" id="profile-skills"></div>
+        </div>
+        <button class="btn-secondary" onclick="showEditProfile()">
+          <i class="fa-solid fa-pen"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="form-card" id="edit-profile-form" style="display:none;">
+        <h3>Edit Profile</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Branch</label>
+            <input type="text" id="edit-branch" placeholder="CSE, ECE..." />
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <select id="edit-year">
+              <option value="">Select year</option>
+              <option>1st Year</option><option>2nd Year</option>
+              <option>3rd Year</option><option>4th Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Skills (comma-separated)</label>
+          <input type="text" id="edit-skills" placeholder="React, Python, UI/UX..." />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="hideEditProfile()">Cancel</button>
+          <button type="button" class="btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="profile-sections">
+        <div class="profile-section">
+          <h3><i class="fa-solid fa-rocket"></i> My Projects</h3>
+          <div id="my-projects-list" class="projects-grid small"></div>
+          <div class="empty-state small" id="my-projects-empty" style="display:none;">
+            <p>No projects yet. <a href="#" onclick="showPage('create')">Create one!</a></p>
+          </div>
+        </div>
+        <div class="profile-section">
+          <h3><i class="fa-solid fa-handshake"></i> Projects I Joined</h3>
+          <div id="joined-projects-list" class="projects-grid small"></div>
+          <div class="empty-state small" id="joined-projects-empty" style="display:none;">
+            <p>You haven't joined any projects yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SAVED PROJECTS PAGE ========== -->
+  <div class="page" id="page-saved">
+    <div class="page-container">
+      <h2><i class="fa-solid fa-bookmark"></i> Saved Projects</h2>
+      <p class="subtitle">Projects you've bookmarked for later</p>
+      <div class="projects-grid" id="saved-grid"></div>
+      <div class="empty-state" id="saved-empty" style="display:none;">
+        <div class="empty-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <h3>Nothing saved yet</h3>
+        <p>Hit the bookmark icon on any project to save it here.</p>
+        <button class="btn-primary" onclick="showPage('feed')">Browse Projects</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD PAGE ========== -->
+  <div class="page" id="page-dashboard">
+    <div class="page-container">
+      <h2><i class="fa-solid fa-gauge"></i> Dashboard</h2>
+      <p class="subtitle">Manage your projects and review join requests</p>
+      <div class="stats-row" id="stats-row"></div>
+      <div id="dashboard-projects"></div>
+
+      <!-- Activity Feed -->
+      <div id="activity-section" style="display:none; margin-top:32px;">
+        <div class="section-heading">
+          <i class="fa-solid fa-bolt-lightning"></i>
+          <span>Activity Feed</span>
+        </div>
+        <div class="activity-feed" id="activity-feed"></div>
+      </div>
+
+      <div class="empty-state" id="dashboard-empty" style="display:none;">
+        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>No projects yet</h3>
+        <p>Create a project to start receiving join requests.</p>
+        <button class="btn-primary" onclick="showPage('create')">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROJECT DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card glass-card" id="modal-card">
+      <button class="modal-close" onclick="closeModalBtn()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
